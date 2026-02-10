@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 import 'placeholder_screen.dart';
+import 'syllables_screen.dart';
+import 'reverse_syllables_screen.dart';
 
 class _CategoryItem {
   final String ukrainianName;
@@ -54,10 +56,18 @@ class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});
 
   void _onCategoryTap(BuildContext context, _CategoryItem category) {
+    final Widget screen;
+    switch (category.ukrainianName) {
+      case 'Склади':
+        screen = const SyllablesScreen();
+      case 'Зворотні склади':
+        screen = const ReverseSyllablesScreen();
+      default:
+        screen = PlaceholderScreen(title: category.ukrainianName);
+    }
+
     Navigator.of(context).push(
-      MaterialPageRoute(
-        builder: (_) => PlaceholderScreen(title: category.ukrainianName),
-      ),
+      MaterialPageRoute(builder: (_) => screen),
     );
   }
 

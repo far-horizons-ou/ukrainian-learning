@@ -2,10 +2,10 @@ import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 import 'consonants_screen.dart';
-import 'placeholder_screen.dart';
 import 'reverse_syllables_screen.dart';
 import 'syllables_screen.dart';
 import 'vowels_screen.dart';
+import 'words_screen.dart';
 
 class _CategoryItem {
   final String ukrainianName;
@@ -68,8 +68,10 @@ class HomeScreen extends StatelessWidget {
         screen = const SyllablesScreen();
       case 'Зворотні склади':
         screen = const ReverseSyllablesScreen();
+      case 'Слова':
+        screen = const WordsScreen();
       default:
-        screen = PlaceholderScreen(title: category.ukrainianName);
+        return;
     }
 
     Navigator.of(context).push(
